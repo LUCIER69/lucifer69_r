@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ريادة الأعمال والمشروعات الصغيرة | Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #0A0A0F;
+    --dark2: #12121A;
+    --dark3: #1A1A28;
+    --slate: #1E1E2E;
+    --accent: #FF6B35;
+    --accent2: #4ECDC4;
+    --text: #E8E8F0;
+    --text-dim: #8888AA;
+    --border: rgba(201,168,76,0.2);
+    --glow: rgba(201,168,76,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark2); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold);
+    background: var(--glow);
+    border-color: var(--border);
+  }
+
+  .nav-links a.active {
+    color: var(--gold);
+    background: var(--glow);
+    border-color: var(--border);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 70px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(78,205,196,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 20% 70%, rgba(255,107,53,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 900px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+    animation: heroIn 1.2s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glow);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    font-weight: 600;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    color: var(--dark);
+    border: none;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 50px rgba(201,168,76,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--glow);
+    transform: translateY(-3px);
+  }
+
+  /* ===== STATS ===== */
+  .stats-bar {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .stat-item:nth-child(2) { animation-delay: 0.1s; }
+  .stat-item:nth-child(3) { animation-delay: 0.2s; }
+  .stat-item:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-number {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* ===== SECTION WRAPPER ===== */
+  .section {
+    padding: 100px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--glow);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-desc {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* ===== TABS ===== */
+  .tabs-wrapper {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 70px;
+    z-index: 100;
+  }
+
+  .tabs {
+    display: flex;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    padding: 20px 28px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab-icon { font-size: 1.1rem; }
+
+  /* ===== CONTENT SECTIONS ===== */
+  .content-section {
+    display: none;
+    padding: 80px 0;
+  }
+
+  .content-section.active { display: block; }
+
+  /* ===== IDEAS GRID ===== */
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .idea-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    cursor: default;
+  }
+
+  .idea-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+    transition: all 0.4s;
+  }
+
+  .idea-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 60px rgba(201,168,76,0.15);
+  }
+
+  .idea-card:hover::before {
+    width: 300px; height: 300px;
+  }
+
+  .idea-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .idea-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--glow);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    display: inline-block;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .idea-card h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+
+  .idea-card p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+  }
+
+  .idea-metrics {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .metric {
+    flex: 1;
+    text-align: center;
+  }
+
+  .metric-val {
+    display: block;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    margin-bottom: 2px;
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* ===== QUIZ SECTION ===== */
+  .quiz-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .quiz-progress {
+    background: var(--dark3);
+    border-radius: 50px;
+    height: 8px;
+    margin-bottom: 40px;
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    border-radius: 50px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .quiz-stats-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 600;
+  }
+
+  .question-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px;
+    margin-bottom: 24px;
+    animation: slideIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .question-type {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 32px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .option-btn {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-align: right;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: var(--glow);
+    transform: translateY(-2px);
+  }
+
+  .option-btn:hover:not(:disabled) .option-letter {
+    background: var(--gold);
+    color: var(--dark);
+    border-color: var(--gold);
+  }
+
+  .option-btn.correct {
+    border-color: #4CAF50;
+    background: rgba(76,175,80,0.1);
+  }
+
+  .option-btn.correct .option-letter {
+    background: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--accent);
+    background: rgba(255,107,53,0.1);
+  }
+
+  .option-btn.wrong .option-letter {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .option-btn:disabled { cursor: not-allowed; }
+
+  .true-false-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .tf-btn {
+    background: var(--dark3);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all 0.3s;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tf-btn .tf-icon { font-size: 2rem; }
+
+  .tf-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+  }
+
+  .tf-btn.true-btn:hover:not(:disabled) {
+    border-color: #4CAF50;
+    background: rgba(76,175,80,0.1);
+    box-shadow: 0 10px 30px rgba(76,175,80,0.2);
+  }
+
+  .tf-btn.false-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(255,107,53,0.1);
+    box-shadow: 0 10px 30px rgba(255,107,53,0.2);
+  }
+
+  .tf-btn.correct { border-color: #4CAF50; background: rgba(76,175,80,0.15); }
+  .tf-btn.wrong { border-color: var(--accent); background: rgba(255,107,53,0.15); }
+  .tf-btn:disabled { cursor: not-allowed; }
+
+  .answer-feedback {
+    padding: 20px 24px;
+    border-radius: 14px;
+    margin-top: 20px;
+    display: none;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  .answer-feedback.correct {
+    background: rgba(76,175,80,0.1);
+    border: 1px solid rgba(76,175,80,0.3);
+    color: #81C784;
+    display: block;
+  }
+
+  .answer-feedback.wrong {
+    background: rgba(255,107,53,0.1);
+    border: 1px solid rgba(255,107,53,0.3);
+    color: #FF8A65;
+    display: block;
+  }
+
+  .next-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    color: var(--dark);
+    border: none;
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s;
+    margin-top: 24px;
+    display: none;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .next-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(201,168,76,0.4); }
+  .next-btn.visible { display: inline-flex; align-items: center; gap: 8px; }
+
+  .quiz-result {
+    text-align: center;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 64px;
+    display: none;
+  }
+
+  .result-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) 0%, transparent 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .result-circle-inner {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--dark2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .result-score {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .result-total {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+
+  .result-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .result-message { color: var(--text-dim); margin-bottom: 32px; font-size: 1.05rem; }
+
+  .result-badges {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .result-badge {
+    background: var(--glow);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .restart-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 36px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    transition: all 0.3s;
+    margin-right: 12px;
+  }
+
+  .restart-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ===== TERMS SECTION ===== */
+  .terms-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    margin-top: 50px;
+  }
+
+  .terms-sidebar {
+    position: sticky;
+    top: 130px;
+    height: fit-content;
+  }
+
+  .terms-search {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .terms-search input {
+    width: 100%;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px 14px 45px;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .terms-search input:focus { border-color: var(--gold); }
+  .terms-search input::placeholder { color: var(--text-dim); }
+
+  .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 1rem;
+  }
+
+  .category-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cat-filter {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    transition: all 0.3s;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cat-filter:hover { border-color: var(--gold); color: var(--text); }
+  .cat-filter.active { border-color: var(--gold); background: var(--glow); color: var(--gold); }
+
+  .cat-count {
+    background: var(--dark2);
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  .terms-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .term-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .term-card::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+    border-radius: 0 16px 16px 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .term-card:hover { border-color: var(--gold); transform: translateX(-4px); }
+  .term-card:hover::after { opacity: 1; }
+
+  .term-card.expanded { border-color: var(--gold); }
+  .term-card.expanded::after { opacity: 1; }
+
+  .term-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .term-arabic {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    margin-bottom: 2px;
+  }
+
+  .term-english {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .term-category-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .term-body {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .term-body.open { display: block; }
+
+  .term-definition {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    line-height: 1.9;
+    margin-bottom: 12px;
+  }
+
+  .term-formula {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    color: var(--accent2);
+    margin-top: 8px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .term-example {
+    background: var(--glow);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: var(--gold-light);
+    margin-top: 8px;
+  }
+
+  /* ===== FINANCIAL SECTION ===== */
+  .financial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .formula-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .formula-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .formula-number {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+  }
+
+  .formula-card h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--gold-light);
+  }
+
+  .formula-box {
+    background: var(--dark);
+    border: 1px solid rgba(78,205,196,0.2);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    margin: 16px 0;
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: var(--accent2);
+    direction: rtl;
+    line-height: 1.8;
+  }
+
+  .formula-desc {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .formula-example {
+    background: var(--glow);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+  }
+
+  /* ===== CALCULATOR ===== */
+  .calculator-section {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px;
+    max-width: 700px;
+    margin: 50px auto 0;
+  }
+
+  .calc-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--gold-light);
+  }
+
+  .calc-desc { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 32px; }
+
+  .calc-selector {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .calc-tab {
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    transition: all 0.3s;
+  }
+
+  .calc-tab.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--glow);
+  }
+
+  .calc-form { display: none; }
+  .calc-form.active { display: block; }
+
+  .calc-field {
+    margin-bottom: 20px;
+  }
+
+  .calc-field label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .calc-field input {
+    width: 100%;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .calc-field input:focus { border-color: var(--gold); }
+
+  .calc-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
+    color: var(--dark);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    width: 100%;
+    margin-top: 8px;
+    transition: all 0.3s;
+  }
+
+  .calc-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  .calc-result {
+    margin-top: 24px;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: none;
+  }
+
+  .calc-result.show { display: block; }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.92rem;
+  }
+
+  .result-row:last-child { border-bottom: none; }
+
+  .result-key { color: var(--text-dim); }
+  .result-value { font-weight: 700; color: var(--gold); font-family: 'Tajawal', sans-serif; }
+
+  /* ===== ABOUT / INNOVATIONS ===== */
+  .innovations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    margin-top: 50px;
+  }
+
+  .innovation-card {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .innovation-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+  }
+
+  .innovation-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.4); }
+  .innovation-card:hover::before { transform: scaleX(1); }
+
+  .innovation-icon-wrap {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .innovation-card h3 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .innovation-card p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.88rem;
+  }
+
+  footer .footer-logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  footer .footer-logo span { color: var(--accent); }
+
+  /* ===== BACK TO TOP ===== */
+  .back-top {
+    position: fixed;
+    bottom: 32px;
+    left: 32px;
+    width: 48px; height: 48px;
+    background: var(--gold);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+    z-index: 900;
+  }
+
+  .back-top.visible { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-4px); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .section { padding: 60px 20px; }
+    .ideas-grid { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    .terms-layout { grid-template-columns: 1fr; }
+    .terms-sidebar { position: static; }
+    .financial-grid { grid-template-columns: 1fr; }
+    .innovations-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 40px; padding: 30px 20px; }
+    .question-card { padding: 28px 20px; }
+    .nav-links { display: none; }
+  }
+
+  /* Hidden class */
+  .hidden { display: none !important; }
+
+  /* Loading animation */
+  .skeleton {
+    background: linear-gradient(90deg, var(--dark2) 25%, var(--dark3) 50%, var(--dark2) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Scroll animation */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ريادة<span>+</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" onclick="showTab('innovations',this)">💡 الأفكار</a></li>
+    <li><a href="#" onclick="showTab('quiz',this)">📝 الأسئلة</a></li>
+    <li><a href="#" onclick="showTab('terms',this)">📚 المصطلحات</a></li>
+    <li><a href="#" onclick="showTab('financial',this)">📊 التحليل المالي</a></li>
+    <li><a href="#" onclick="showTab('calculator',this)">🔢 الحاسبة</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">المعهد العالي للعلوم الإدارية • ريادة الأعمال</div>
+    <h1>ريادة الأعمال<br>والمشروعات الصغيرة</h1>
+    <p>منصة تعليمية تفاعلية شاملة تجمع المحتوى النظري والتطبيقي مع أدوات تحليل مالي وأسئلة تقييم ذكية</p>
+    <div class="hero-buttons">
+      <a href="#content" class="btn-primary" onclick="showTab('quiz')">ابدأ الاختبار ←</a>
+      <a href="#content" class="btn-secondary" onclick="showTab('terms')">استعرض المصطلحات</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">100+</span>
+    <span class="stat-label">سؤال تقييمي</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">50+</span>
+    <span class="stat-label">مصطلح متخصص</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">11</span>
+    <span class="stat-label">مهارة مالية</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">6</span>
+    <span class="stat-label">أسئلة تحليلية</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper" id="content">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('innovations',this)"><span class="tab-icon">💡</span> أفكار ابتكارية</button>
+    <button class="tab-btn" onclick="showTab('quiz',this)"><span class="tab-icon">📝</span> بنك الأسئلة</button>
+    <button class="tab-btn" onclick="showTab('terms',this)"><span class="tab-icon">📚</span> المصطلحات</button>
+    <button class="tab-btn" onclick="showTab('financial',this)"><span class="tab-icon">📊</span> التحليل المالي</button>
+    <button class="tab-btn" onclick="showTab('calculator',this)"><span class="tab-icon">🔢</span> الحاسبة المالية</button>
+  </div>
+</div>
+
+<!-- ===== INNOVATIONS ===== -->
+<div class="content-section active" id="tab-innovations">
+  <div class="section">
+    <div class="section-header scroll-reveal">
+      <div class="section-tag">أفكار ابتكارية</div>
+      <h2 class="section-title">أفكار مشروعات <span>ريادية</span> مقترحة</h2>
+      <p class="section-desc">أفكار مستوحاة من مبادئ ريادة الأعمال مع تحليل مالي أولي لكل مشروع</p>
+    </div>
+    <div class="ideas-grid" id="ideasGrid"></div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="content-section" id="tab-quiz">
+  <div class="section">
+    <div class="section-header scroll-reveal">
+      <div class="section-tag">بنك الأسئلة</div>
+      <h2 class="section-title">اختبر <span>معلوماتك</span></h2>
+      <p class="section-desc">أسئلة متنوعة بين الصح والخطأ والاختيار من متعدد من محتوى المادة</p>
+    </div>
+    <div class="quiz-container">
+      <div class="quiz-stats-bar">
+        <span id="quizProgress">السؤال <span id="currentQ">1</span> من <span id="totalQ">0</span></span>
+        <span>✅ <span id="correctCount">0</span> صحيح | ❌ <span id="wrongCount">0</span> خطأ</span>
+      </div>
+      <div class="quiz-progress">
+        <div class="quiz-progress-fill" id="progressBar"></div>
+      </div>
+      <div id="quizContent"></div>
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TERMS ===== -->
+<div class="content-section" id="tab-terms">
+  <div class="section">
+    <div class="section-header scroll-reveal">
+      <div class="section-tag">قاموس المصطلحات</div>
+      <h2 class="section-title">مصطلحات <span>ريادة الأعمال</span></h2>
+      <p class="section-desc">أهم المصطلحات والمفاهيم مع التعريف والصيغة والأمثلة التطبيقية</p>
+    </div>
+    <div class="terms-layout">
+      <div class="terms-sidebar">
+        <div class="terms-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="ابحث عن مصطلح..." id="termSearch" oninput="filterTerms()">
+        </div>
+        <div class="category-filters" id="catFilters"></div>
+      </div>
+      <div class="terms-grid" id="termsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FINANCIAL ===== -->
+<div class="content-section" id="tab-financial">
+  <div class="section">
+    <div class="section-header scroll-reveal">
+      <div class="section-tag">التحليل المالي</div>
+      <h2 class="section-title">أدوات <span>التحليل المالي</span></h2>
+      <p class="section-desc">الصيغ والمعادلات المالية الأساسية مع شرح تفصيلي وأمثلة عملية من المحاضرات</p>
+    </div>
+    <div class="financial-grid" id="financialGrid"></div>
+  </div>
+</div>
+
+<!-- ===== CALCULATOR ===== -->
+<div class="content-section" id="tab-calculator">
+  <div class="section">
+    <div class="section-header scroll-reveal">
+      <div class="section-tag">الحاسبة المالية</div>
+      <h2 class="section-title">احسب <span>نقطة التعادل</span> والمؤشرات</h2>
+      <p class="section-desc">أدخل البيانات واحصل على النتائج فوراً</p>
+    </div>
+    <div class="calculator-section scroll-reveal">
+      <div class="calc-title">🔢 الحاسبة المالية الذكية</div>
+      <p class="calc-desc">اختر نوع الحساب وأدخل البيانات</p>
+      <div class="calc-selector">
+        <button class="calc-tab active" onclick="switchCalc('breakeven',this)">نقطة التعادل</button>
+        <button class="calc-tab" onclick="switchCalc('roi',this)">معدل العائد ROI</button>
+        <button class="calc-tab" onclick="switchCalc('payback',this)">فترة الاسترداد</button>
+        <button class="calc-tab" onclick="switchCalc('safety',this)">هامش الأمان</button>
+        <button class="calc-tab" onclick="switchCalc('roe',this)">عائد الملكية ROE</button>
+      </div>
+
+      <!-- Breakeven -->
+      <div class="calc-form active" id="calc-breakeven">
+        <div class="calc-field">
+          <label>سعر البيع للوحدة (جنيه)</label>
+          <input type="number" id="be-price" placeholder="80">
+        </div>
+        <div class="calc-field">
+          <label>التكلفة المتغيرة للوحدة (جنيه)</label>
+          <input type="number" id="be-vc" placeholder="50">
+        </div>
+        <div class="calc-field">
+          <label>التكاليف الثابتة الإجمالية (جنيه)</label>
+          <input type="number" id="be-fc" placeholder="150000">
+        </div>
+        <button class="calc-btn" onclick="calcBreakeven()">احسب نقطة التعادل</button>
+        <div class="calc-result" id="res-breakeven"></div>
+      </div>
+
+      <!-- ROI -->
+      <div class="calc-form" id="calc-roi">
+        <div class="calc-field">
+          <label>صافي الربح السنوي (جنيه)</label>
+          <input type="number" id="roi-profit" placeholder="80000">
+        </div>
+        <div class="calc-field">
+          <label>رأس المال المستثمر (جنيه)</label>
+          <input type="number" id="roi-inv" placeholder="400000">
+        </div>
+        <button class="calc-btn" onclick="calcROI()">احسب معدل العائد</button>
+        <div class="calc-result" id="res-roi"></div>
+      </div>
+
+      <!-- Payback -->
+      <div class="calc-form" id="calc-payback">
+        <div class="calc-field">
+          <label>الاستثمار المبدئي (جنيه)</label>
+          <input type="number" id="pb-inv" placeholder="400000">
+        </div>
+        <div class="calc-field">
+          <label>التدفقات النقدية السنوية (جنيه)</label>
+          <input type="number" id="pb-cf" placeholder="100000">
+        </div>
+        <button class="calc-btn" onclick="calcPayback()">احسب فترة الاسترداد</button>
+        <div class="calc-result" id="res-payback"></div>
+      </div>
+
+      <!-- Safety Margin -->
+      <div class="calc-form" id="calc-safety">
+        <div class="calc-field">
+          <label>المبيعات المتوقعة (وحدات)</label>
+          <input type="number" id="sm-actual" placeholder="6500">
+        </div>
+        <div class="calc-field">
+          <label>نقطة التعادل (وحدات)</label>
+          <input type="number" id="sm-breakeven" placeholder="5000">
+        </div>
+        <button class="calc-btn" onclick="calcSafety()">احسب هامش الأمان</button>
+        <div class="calc-result" id="res-safety"></div>
+      </div>
+
+      <!-- ROE -->
+      <div class="calc-form" id="calc-roe">
+        <div class="calc-field">
+          <label>صافي الربح (جنيه)</label>
+          <input type="number" id="roe-profit" placeholder="100000">
+        </div>
+        <div class="calc-field">
+          <label>حقوق الملكية (جنيه)</label>
+          <input type="number" id="roe-equity" placeholder="300000">
+        </div>
+        <button class="calc-btn" onclick="calcROE()">احسب عائد الملكية</button>
+        <div class="calc-result" id="res-roe"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ريادة<span>+</span> Academy</div>
+  <p>مادة ريادة الأعمال والمشروعات الصغيرة | المعهد العالي للعلوم الإدارية بأوسيم</p>
+  <p style="margin-top:8px;font-size:0.8rem">د/ محمد حسين • المستوى الثالث</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const ideasData = [
+  {
+    icon: "🤖",
+    tag: "تقنية / ذكاء اصطناعي",
+    title: "منصة استشارات ريادية بالذكاء الاصطناعي",
+    desc: "تطبيق يستخدم الذكاء الاصطناعي لتحليل فكرة المشروع وتوليد دراسة جدوى مبدئية خلال دقائق، يستهدف رواد الأعمال الشباب الذين لا يملكون خبرة مالية.",
+    invest: "50K", rev: "200K", margin: "75%"
+  },
+  {
+    icon: "🌾",
+    tag: "زراعة / استدامة",
+    title: "مزارع هيدروبونيك ذكية للشقق",
+    desc: "وحدات زراعة منزلية متكاملة تعمل بنظام الري الذكي وتُباع بنموذج الاشتراك، مع توريد البذور والمتابعة الإلكترونية للنمو عبر تطبيق.",
+    invest: "80K", rev: "300K", margin: "65%"
+  },
+  {
+    icon: "📚",
+    tag: "تعليم / تكنولوجيا",
+    title: "منصة مراجعات تفاعلية للطلاب",
+    desc: "منصة تعليمية تحول الكتب الدراسية إلى اختبارات ذكية وخرائط ذهنية تفاعلية، تستخدم نموذج freemium مع اشتراك شهري للمحتوى المتقدم.",
+    invest: "30K", rev: "150K", margin: "80%"
+  },
+  {
+    icon: "🔧",
+    tag: "خدمات / صيانة",
+    title: "شبكة صيانة منزلية ذكية",
+    desc: "منصة تربط فنيي الصيانة المعتمدين بالعملاء مع نظام تتبع مباشر وضمان جودة وتقييمات شفافة، تعمل بعمولة 15% من كل عملية.",
+    invest: "25K", rev: "180K", margin: "60%"
+  },
+  {
+    icon: "🍽️",
+    tag: "غذاء / صحة",
+    title: "سحابة مطاعم صحية Cloud Kitchen",
+    desc: "مطابخ إنتاجية مركزية تقدم وجبات صحية مخصصة عبر التطبيق بتكلفة تشغيل أقل 60% من المطعم التقليدي مع التوصيل السريع.",
+    invest: "120K", rev: "500K", margin: "55%"
+  },
+  {
+    icon: "♻️",
+    tag: "بيئة / استدامة",
+    title: "منظومة تدوير ذكية",
+    desc: "شبكة نقاط تجميع مجهزة بحساسات ذكية تكافئ الأفراد بنقاط قابلة للاستبدال مقابل المواد المُعاد تدويرها، تربط المنتجين بالمصانع.",
+    invest: "200K", rev: "700K", margin: "45%"
+  }
+];
+
+const quizData = [
+  // True/False from textbook
+  { type: "tf", q: "تبدأ ريادة الأعمال كما يعرضها الكتاب بتقييم الصفات الشخصية لرجل الأعمال قبل التفكير في تنفيذ المشروع.", correct: true, explain: "صحيح - يرى الكتاب أن تقييم الذات وتقييم الصفات الشخصية هي الخطوة الأولى قبل البدء في أي مشروع." },
+  { type: "tf", q: "يرى الكتاب أن امتلاك رأس المال وحده يكفي لضمان نجاح المشروع حتى في حالة ضعف الصفات القيادية.", correct: false, explain: "خطأ - لا يكفي رأس المال وحده، بل يجب أن تتوافر الصفات الريادية والمهارات الإدارية لصاحب المشروع." },
+  { type: "tf", q: "يؤكد المنهج أن الثقة بالنفس وتحمل المخاطرة المحسوبة من الركائز الأساسية التي يجب أن تتوافر في رائد الأعمال قبل البدء.", correct: true, explain: "صحيح - المخاطرة المحسوبة بعد الدراسة والتقييم من أهم سمات رائد الأعمال الناجح." },
+  { type: "tf", q: "يوضح الكتاب أن الكتاب يربط الصفات الشخصية بين قوة شخصية صاحب المشروع وقدرته على اتخاذ قرارات سريعة في ظل وف سوقية متغيرة.", correct: true, explain: "صحيح - القدرة على الحسم في المواقف الصعبة ومواجهة التحديات من سمات رائد الأعمال الفعال." },
+  { type: "tf", q: "يعتبر المنهج أن الطموحات المالية يجب أن تكون منفصلة تمامًا عن أهداف المشروع التشغيلية.", correct: false, explain: "خطأ - الطموحات المالية جزء من التخطيط الاستراتيجي وتؤثر في قرارات التشغيل والنمو." },
+  { type: "tf", q: "يوضح المنهج أن غياب الرؤية الواضحة لدى رائد الأعمال قد يؤدي إلى ضعف التخطيط الاستراتيجي للمشروع.", correct: true, explain: "صحيح - الرؤية الواضحة تمنح المشروع توجهاً استراتيجياً وتمكن من اتخاذ قرارات مدروسة على المدى البعيد." },
+  // MCQ from textbook
+  { type: "mcq", q: "عند تحديد السعر المناسب للمنتج في سوق تنافسي، فإن المدخل الأكثر اتساقاً مع الفكر الإداري المتكامل يتمثل في:", opts: ["الاعتماد على متوسط أسعار المنافسين دون تحليل داخلي للتكلفة", "تحديد السعر بناءً على التكلفة مع مراعاة إدراك العميل للقيمة", "اختيار أقل سعر ممكن لاختراق السوق بسرعة", "تثبيت السعر بغض النظر عن تغيرات الطلب"], correct: 1, explain: "الإجابة (ب) - التسعير المتكامل يجمع بين التكلفة وإدراك العميل للقيمة لضمان الربحية والتنافسية." },
+  { type: "mcq", q: "في حال ارتفاع التكاليف الثابتة مقارنة بالمتغيرة، فإن نقطة التعادل:", opts: ["تنخفض تلقائياً", "تتطلب حجم مبيعات أكبر لتغطية التكاليف", "لا تتأثر بحجم الإنتاج", "تختفي من التحليل المالي"], correct: 1, explain: "الإجابة (ب) - ارتفاع التكاليف الثابتة يرفع نقطة التعادل ويجعل المشروع بحاجة لمبيعات أكبر لتحقيق الربح." },
+  { type: "mcq", q: "الميزة التنافسية المستدامة تتحقق عندما:", opts: ["يتم تخفيض السعر لفترة قصيرة", "يصعب على المنافسين تقليد عناصر التفوق", "يتم الاعتماد على حملة ترويجية مكلفة فقط", "يتغير المنتج باستمرار دون استراتيجية"], correct: 1, explain: "الإجابة (ب) - الميزة المستدامة تنشأ من صعوبة التقليد سواء كانت تكنولوجيا أو علاقات أو خبرة أو نموذج عمل مميز." },
+  { type: "mcq", q: "الاستدامة المالية للمشروع تتحقق عندما:", opts: ["تزيد الإيرادات مؤقتاً عن المصروفات", "يتحقق توازن مستمر بين الإيرادات والتكاليف على المدى الطويل", "يتم الاقتراض لتغطية العجز", "يتم تخفيض الجودة"], correct: 1, explain: "الإجابة (ب) - الاستدامة المالية تعني تحقيق توازن مستمر مع قدرة على النمو وإعادة استثمار الأرباح." },
+  { type: "mcq", q: "نقطة التعادل من منظور مالي دقيق تتحقق عندما:", opts: ["تتساوى الإيرادات الكلية مع مجموع التكاليف الثابتة فقط", "تتساوى الإيرادات الكلية مع إجمالي التكاليف الثابتة والمتغيرة", "تزيد الإيرادات عن التكاليف المتغيرة وتغطي جزءاً من الثابتة", "يتساوى الربح التشغيلي مع التدفق النقدي الداخل"], correct: 1, explain: "الإجابة (ب) - نقطة التعادل هي النقطة التي تتساوى فيها الإيرادات الكلية مع مجموع التكاليف الثابتة والمتغيرة معاً." },
+  { type: "mcq", q: "تحليل الحساسية يُستخدم في دراسة الجدوى بغرض:", opts: ["التأكد من صحة جميع الفرضيات وعدم قابليتها للتغير", "قياس أثر تغير أحد المتغيرات الأساسية على نتائج المشروع", "تثبيت التكاليف المتوقعة عند مستوى معين", "تحديد السعر النهائي للمنتج بصورة قطعية"], correct: 1, explain: "الإجابة (ب) - تحليل الحساسية يقيس كيف تتغير النتائج (مثل NPV) عند تغيير متغير واحد مع ثبات الباقي." },
+];
+
+const termsData = [
+  { ar: "هامش المساهمة", en: "Contribution Margin", cat: "مالية", catColor: "#C9A84C",
+    def: "هو الفرق بين سعر البيع للوحدة والتكلفة المتغيرة للوحدة، ويمثل المبلغ المتاح لتغطية التكاليف الثابتة وتحقيق الربح.",
+    formula: "هامش المساهمة = سعر البيع - التكلفة المتغيرة", example: "مثال: سعر 80 جنيه - تكلفة 50 جنيه = 30 جنيه هامش مساهمة" },
+  { ar: "نقطة التعادل", en: "Break-Even Point (BEP)", cat: "مالية", catColor: "#C9A84C",
+    def: "النقطة التي تتساوى فيها الإيرادات الكلية مع التكاليف الكلية، فلا يتحقق ربح ولا خسارة.",
+    formula: "نقطة التعادل (وحدات) = التكاليف الثابتة ÷ هامش المساهمة", example: "150,000 ÷ 30 = 5,000 وحدة" },
+  { ar: "هامش الأمان", en: "Margin of Safety", cat: "مالية", catColor: "#C9A84C",
+    def: "الفرق بين المبيعات الفعلية أو المتوقعة ونقطة التعادل، يمثل المساحة الآمنة التي لا يمكن أن تنخفض المبيعات دونها حتى البدء في تحقيق خسارة.",
+    formula: "هامش الأمان = المبيعات المتوقعة - نقطة التعادل\nنسبة هامش الأمان = هامش الأمان ÷ المبيعات المتوقعة × 100", example: "6,500 - 5,000 = 1,500 وحدة (23.1%)" },
+  { ar: "معدل العائد على الاستثمار", en: "Return on Investment (ROI)", cat: "مالية", catColor: "#C9A84C",
+    def: "مؤشر يقيس كفاءة الاستثمار في تحقيق الأرباح، يوضح مقدار الربح مقابل كل وحدة نقدية مستثمرة.",
+    formula: "ROI = (صافي الربح السنوي ÷ رأس المال المستثمر) × 100", example: "80,000 ÷ 400,000 × 100 = 20%" },
+  { ar: "معدل العائد على حقوق الملكية", en: "Return on Equity (ROE)", cat: "مالية", catColor: "#C9A84C",
+    def: "يقيس مقدار الربح الذي يحققه المشروع مقابل أموال المالك الخاصة دون النظر إلى الجزء الممول بالقروض.",
+    formula: "ROE = (صافي الربح ÷ حقوق الملكية) × 100", example: "100,000 ÷ 300,000 × 100 = 33.3%" },
+  { ar: "فترة الاسترداد", en: "Payback Period", cat: "مالية", catColor: "#C9A84C",
+    def: "عدد السنوات اللازمة لاسترداد قيمة الاستثمار الأولي من التدفقات النقدية الصافية.",
+    formula: "فترة الاسترداد = الاستثمار المبدئي ÷ التدفقات النقدية السنوية", example: "400,000 ÷ 100,000 = 4 سنوات" },
+  { ar: "الرافعة التشغيلية", en: "Operating Leverage", cat: "استراتيجية", catColor: "#4ECDC4",
+    def: "مفهوم يعكس حساسية الربح التشغيلي للتغير في حجم المبيعات. كلما ارتفعت التكاليف الثابتة مقارنة بالمتغيرة، زادت قيمة الرافعة وزاد الخطر.",
+    formula: "درجة الرافعة التشغيلية = هامش المساهمة الكلي ÷ صافي الربح التشغيلي", example: "انخفاض المبيعات 10% قد يقود إلى انخفاض الربح 30-40%" },
+  { ar: "الرافعة المالية", en: "Financial Leverage", cat: "استراتيجية", catColor: "#4ECDC4",
+    def: "استخدام الديون (القروض) في تمويل المشروع مما يرفع العائد على حقوق الملكية لكنه في نفس الوقت يزيد المخاطر.",
+    formula: "درجة الرافعة المالية = الربح التشغيلي ÷ (الربح التشغيلي - الفوائد)", example: "إذا كانت فوائد القرض أقل من ROI، الرافعة تُضخّم الأرباح" },
+  { ar: "ريادة الأعمال", en: "Entrepreneurship", cat: "مفاهيم أساسية", catColor: "#FF6B35",
+    def: "عملية اكتشاف الفرص وتحويلها إلى واقع اقتصادي ملموس من خلال تجميع الموارد وتحمل المخاطرة المحسوبة وخلق قيمة جديدة.",
+    formula: "", example: "يُنظر إليها من ثلاثة منظورات: سلوكي، اقتصادي، إداري" },
+  { ar: "المخاطرة المحسوبة", en: "Calculated Risk", cat: "مفاهيم أساسية", catColor: "#FF6B35",
+    def: "قبول احتمالية الخسارة بعد تحليل البدائل وتقدير العائد المتوقع مقارنة بالمخاطر - ليست المقامرة العشوائية بل القرار المدروس.",
+    formula: "", example: "رائد الأعمال يقيّم البدائل ويختار المسار ذا الاحتمالية الأعلى للنجاح" },
+  { ar: "القيمة الحالية الصافية", en: "Net Present Value (NPV)", cat: "استثمار", catColor: "#8B5CF6",
+    def: "مجموع التدفقات النقدية المستقبلية المخصومة بمعدل الخصم مطروحاً منها الاستثمار الأولي. NPV موجب = مشروع مقبول.",
+    formula: "NPV = Σ(التدفقات المستقبلية ÷ (1+r)^t) - الاستثمار الأولي", example: "إذا كان NPV > 0 فالمشروع يضيف قيمة للمساهمين" },
+  { ar: "معدل العائد الداخلي", en: "Internal Rate of Return (IRR)", cat: "استثمار", catColor: "#8B5CF6",
+    def: "معدل الخصم الذي يجعل NPV = صفر. إذا كان IRR أكبر من تكلفة رأس المال، يُقبل المشروع.",
+    formula: "IRR: Σ(التدفقات ÷ (1+IRR)^t) = الاستثمار الأولي", example: "IRR 25% > تكلفة رأس المال 15% → مشروع مقبول" },
+  { ar: "تحليل السيناريوهات", en: "Scenario Analysis", cat: "إدارة مخاطر", catColor: "#10B981",
+    def: "دراسة أداء المشروع تحت ظروف مستقبلية مختلفة (متفائل، محايد، متشائم) من خلال تغيير مجموعة متكاملة من المتغيرات في آنٍ واحد.",
+    formula: "", example: "سيناريو متفائل: مبيعات أعلى + تكاليف أقل | سيناريو متشائم: العكس" },
+  { ar: "تحليل الحساسية", en: "Sensitivity Analysis", cat: "إدارة مخاطر", catColor: "#10B981",
+    def: "قياس أثر تغير متغير واحد فقط في كل مرة على نتيجة المشروع (مثل NPV أو IRR)، مع ثبات باقي المتغيرات.",
+    formula: "", example: "إذا انخفضت المبيعات 10%، كيف يتأثر NPV؟" },
+  { ar: "شجرة القرار", en: "Decision Tree", cat: "إدارة مخاطر", catColor: "#10B981",
+    def: "أداة بصرية لعرض الخيارات المتاحة وربطها بالنتائج المحتملة وقيمتها المالية مع احتمالية كل سيناريو للوصول إلى القرار الأمثل.",
+    formula: "القيمة المتوقعة = Σ(الاحتمالية × النتيجة المالية)", example: "مشروع بـ 70% نجاح وعائد 200K أفضل من 50% نجاح وعائد 300K" },
+];
+
+const financialData = [
+  { num:"01", title:"هامش المساهمة للوحدة", formula:"سعر البيع للوحدة − التكلفة المتغيرة للوحدة", desc:"يمثل المبلغ المتاح من كل وحدة مباعة لتغطية التكاليف الثابتة ثم تحقيق الربح. هو البناء الأساسي لكل تحليل تعادل.", example:"80 − 50 = 30 جنيه هامش مساهمة" },
+  { num:"02", title:"نقطة التعادل بالوحدات", formula:"التكاليف الثابتة ÷ هامش المساهمة للوحدة", desc:"عدد الوحدات الواجب بيعها لتغطية جميع التكاليف دون ربح أو خسارة.", example:"150,000 ÷ 30 = 5,000 وحدة" },
+  { num:"03", title:"نقطة التعادل بالقيمة", formula:"نقطة التعادل (وحدات) × سعر البيع للوحدة", desc:"إجمالي المبيعات بالجنيه اللازمة للوصول لنقطة التعادل، مفيد لمقارنة بإجمالي الإيرادات المتوقعة.", example:"5,000 × 80 = 400,000 جنيه" },
+  { num:"04", title:"صافي الربح عند مستوى معين", formula:"(عدد الوحدات × هامش المساهمة) − التكاليف الثابتة", desc:"يقيس الربح الفعلي بعد تجاوز نقطة التعادل. الجزء الزائد من إجمالي المساهمة فوق التكاليف الثابتة.", example:"(6,000 × 30) − 150,000 = 30,000 جنيه" },
+  { num:"05", title:"هامش الأمان ونسبته", formula:"هامش الأمان = المبيعات المتوقعة − نقطة التعادل\nنسبة هامش الأمان = هامش الأمان ÷ المبيعات × 100", desc:"يقيس درجة الحماية من الخسارة. كلما ارتفعت النسبة كلما كان المشروع أكثر أماناً.", example:"6,500 − 5,000 = 1,500 وحدة (23.1%)" },
+  { num:"06", title:"سعر البيع اللازم لربح مستهدف", formula:"(التكاليف الثابتة + الربح المطلوب) ÷ عدد الوحدات + التكلفة المتغيرة", desc:"يحدد السعر المناسب لتحقيق هدف ربح محدد عند مستوى مبيعات معين.", example:"(200,000+100,000)÷10,000 + 40 = 70 جنيه" },
+  { num:"07", title:"معدل العائد على الاستثمار ROI", formula:"(صافي الربح السنوي ÷ رأس المال المستثمر) × 100", desc:"يقيس كفاءة استخدام رأس المال في تحقيق الأرباح. يُستخدم للمقارنة بين المشروعات.", example:"80,000 ÷ 400,000 × 100 = 20%" },
+  { num:"08", title:"فترة الاسترداد", formula:"الاستثمار المبدئي ÷ التدفقات النقدية السنوية", desc:"عدد السنوات اللازمة لاسترداد الاستثمار الأولي بالكامل من التدفقات النقدية.", example:"400,000 ÷ 100,000 = 4 سنوات" },
+  { num:"09", title:"معدل العائد على حقوق الملكية ROE", formula:"(صافي الربح ÷ حقوق الملكية) × 100", desc:"يقيس الربح المحقق مقابل الأموال الخاصة للمالك. يعكس قيمة الرافعة المالية في حالة التمويل المختلط.", example:"100,000 ÷ 300,000 × 100 = 33.3%" },
+];
+
+// ============================================================
+// TAB SYSTEM
+// ============================================================
+function showTab(name, clickedEl) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn, .nav-links a').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if(clickedEl) clickedEl.classList.add('active');
+  document.getElementById('content').scrollIntoView({behavior:'smooth'});
+}
+
+// ============================================================
+// INNOVATIONS
+// ============================================================
+function renderIdeas() {
+  const grid = document.getElementById('ideasGrid');
+  grid.innerHTML = ideasData.map((idea, i) => `
+    <div class="idea-card scroll-reveal" style="animation-delay:${i*0.1}s">
+      <span class="idea-icon">${idea.icon}</span>
+      <div class="idea-tag">${idea.tag}</div>
+      <h3>${idea.title}</h3>
+      <p>${idea.desc}</p>
+      <div class="idea-metrics">
+        <div class="metric">
+          <span class="metric-val">${idea.invest} ج</span>
+          <span class="metric-label">استثمار مبدئي</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">${idea.rev} ج</span>
+          <span class="metric-label">إيراد متوقع</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">${idea.margin}</span>
+          <span class="metric-label">هامش صافي</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeScrollReveal();
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+let currentQuestion = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let answered = false;
+let shuffledQuiz = [];
+
+function shuffleArray(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function initQuiz() {
+  shuffledQuiz = shuffleArray(quizData);
+  currentQuestion = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  answered = false;
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('totalQ').textContent = shuffledQuiz.length;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if(currentQuestion >= shuffledQuiz.length) {
+    showResult();
+    return;
+  }
+  const q = shuffledQuiz[currentQuestion];
+  answered = false;
+  updateProgress();
+
+  let html = `<div class="question-card">
+    <div class="question-type">${q.type === 'tf' ? '✅ صواب أم خطأ' : '🔘 اختيار من متعدد'}</div>
+    <div class="question-text">س${currentQuestion+1}: ${q.q}</div>`;
+
+  if(q.type === 'tf') {
+    html += `<div class="true-false-grid">
+      <button class="tf-btn true-btn" onclick="answerTF(true,this)">
+        <span class="tf-icon">✅</span> صواب
+      </button>
+      <button class="tf-btn false-btn" onclick="answerTF(false,this)">
+        <span class="tf-icon">❌</span> خطأ
+      </button>
+    </div>`;
+  } else {
+    html += `<div class="options-grid">` + q.opts.map((opt,i) => `
+      <button class="option-btn" onclick="answerMCQ(${i},this)">
+        <span class="option-letter">${['أ','ب','ج','د'][i]}</span>
+        ${opt}
+      </button>`).join('') + `</div>`;
+  }
+
+  html += `<div class="answer-feedback" id="feedback"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+      ${currentQuestion < shuffledQuiz.length-1 ? 'السؤال التالي ←' : 'عرض النتيجة 🏆'}
+    </button>
+  </div>`;
+
+  document.getElementById('quizContent').innerHTML = html;
+}
+
+function answerTF(ans, btn) {
+  if(answered) return;
+  answered = true;
+  const q = shuffledQuiz[currentQuestion];
+  const isCorrect = ans === q.correct;
+  document.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  showFeedback(isCorrect, q.explain);
+  if(isCorrect) correctCount++; else wrongCount++;
+  updateProgress();
+}
+
+function answerMCQ(idx, btn) {
+  if(answered) return;
+  answered = true;
+  const q = shuffledQuiz[currentQuestion];
+  const isCorrect = idx === q.correct;
+  document.querySelectorAll('.option-btn').forEach((b, i) => {
+    b.disabled = true;
+    if(i === q.correct) b.classList.add('correct');
+    else if(i === idx && !isCorrect) b.classList.add('wrong');
+  });
+  showFeedback(isCorrect, q.explain);
+  if(isCorrect) correctCount++; else wrongCount++;
+  updateProgress();
+}
+
+function showFeedback(correct, explain) {
+  const fb = document.getElementById('feedback');
+  fb.className = 'answer-feedback ' + (correct ? 'correct' : 'wrong');
+  fb.innerHTML = (correct ? '✅ إجابة صحيحة! ' : '❌ إجابة خاطئة. ') + explain;
+  const nb = document.getElementById('nextBtn');
+  nb.classList.add('visible');
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  renderQuestion();
+}
+
+function updateProgress() {
+  const pct = (currentQuestion / shuffledQuiz.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('currentQ').textContent = Math.min(currentQuestion+1, shuffledQuiz.length);
+  document.getElementById('correctCount').textContent = correctCount;
+  document.getElementById('wrongCount').textContent = wrongCount;
+}
+
+function showResult() {
+  document.getElementById('quizContent').innerHTML = '';
+  const result = document.getElementById('quizResult');
+  const pct = Math.round((correctCount / shuffledQuiz.length) * 100);
+  let grade = pct >= 90 ? '🏆 ممتاز' : pct >= 75 ? '⭐ جيد جداً' : pct >= 60 ? '👍 جيد' : '📚 تحتاج مزيداً من الدراسة';
+  let msg = pct >= 90 ? 'أداء رائع! أنت متمكن من المادة تمكناً عالياً.' : pct >= 75 ? 'أداء جيد جداً، مع تركيز إضافي ستصل للإتقان.' : pct >= 60 ? 'أداء مقبول، ننصح بمراجعة المصطلحات والمعادلات.' : 'ننصح بمراجعة المحاضرات والمصطلحات مرة أخرى.';
+  const deg = (pct / 100) * 360;
+  result.innerHTML = `
+    <div style="width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--gold) ${deg}deg, rgba(255,255,255,0.05) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 32px;position:relative;">
+      <div style="width:110px;height:110px;background:var(--dark2);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <span style="font-family:Tajawal;font-size:2rem;font-weight:900;color:var(--gold);line-height:1">${correctCount}</span>
+        <span style="font-size:0.8rem;color:var(--text-dim)">من ${shuffledQuiz.length}</span>
+      </div>
+    </div>
+    <div class="result-title">${grade}</div>
+    <p class="result-message">${msg}</p>
+    <div class="result-badges">
+      <div class="result-badge">✅ ${correctCount} إجابة صحيحة</div>
+      <div class="result-badge">❌ ${wrongCount} إجابة خاطئة</div>
+      <div class="result-badge">📊 ${pct}% النسبة المئوية</div>
+    </div>
+    <button class="restart-btn" onclick="initQuiz()">إعادة الاختبار 🔄</button>
+    <a href="#" class="btn-primary" onclick="showTab('terms');return false;">مراجعة المصطلحات</a>
+  `;
+  result.style.display = 'block';
+  document.getElementById('progressBar').style.width = '100%';
+}
+
+// ============================================================
+// TERMS
+// ============================================================
+let activeCategory = 'الكل';
+
+function renderTerms() {
+  const cats = ['الكل', ...new Set(termsData.map(t => t.cat))];
+  const catCounts = {};
+  termsData.forEach(t => { catCounts[t.cat] = (catCounts[t.cat]||0)+1; });
+
+  document.getElementById('catFilters').innerHTML = cats.map(c => `
+    <button class="cat-filter${c==='الكل'?' active':''}" onclick="filterByCategory('${c}',this)">
+      <span>${c}</span>
+      <span class="cat-count">${c==='الكل'?termsData.length:catCounts[c]}</span>
+    </button>
+  `).join('');
+  renderTermsList();
+}
+
+function renderTermsList() {
+  const search = document.getElementById('termSearch').value.toLowerCase();
+  const filtered = termsData.filter(t => {
+    const matchCat = activeCategory === 'الكل' || t.cat === activeCategory;
+    const matchSearch = !search || t.ar.includes(search) || t.en.toLowerCase().includes(search) || t.def.includes(search);
+    return matchCat && matchSearch;
+  });
+
+  document.getElementById('termsGrid').innerHTML = filtered.length ? filtered.map((t, i) => `
+    <div class="term-card scroll-reveal" onclick="toggleTerm(this)">
+      <div class="term-header">
+        <div>
+          <div class="term-arabic">${t.ar}</div>
+          <div class="term-english">${t.en}</div>
+        </div>
+        <span class="term-category-badge" style="color:${t.catColor};border-color:${t.catColor}40;background:${t.catColor}10">${t.cat}</span>
+      </div>
+      <div class="term-body">
+        <div class="term-definition">${t.def}</div>
+        ${t.formula ? `<div class="term-formula">${t.formula}</div>` : ''}
+        ${t.example ? `<div class="term-example">💡 ${t.example}</div>` : ''}
+      </div>
+    </div>
+  `).join('') : '<div style="color:var(--text-dim);padding:32px;text-align:center">لا توجد نتائج للبحث</div>';
+  observeScrollReveal();
+}
+
+function toggleTerm(el) {
+  const body = el.querySelector('.term-body');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.term-body.open').forEach(b => { b.classList.remove('open'); b.closest('.term-card').classList.remove('expanded'); });
+  if(!isOpen) { body.classList.add('open'); el.classList.add('expanded'); }
+}
+
+function filterByCategory(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTermsList();
+}
+
+function filterTerms() { renderTermsList(); }
+
+// ============================================================
+// FINANCIAL
+// ============================================================
+function renderFinancial() {
+  document.getElementById('financialGrid').innerHTML = financialData.map((f,i) => `
+    <div class="formula-card scroll-reveal" style="animation-delay:${i*0.08}s">
+      <div class="formula-number">${f.num}</div>
+      <h3>${f.title}</h3>
+      <div class="formula-box">${f.formula.replace(/\n/g,'<br>')}</div>
+      <div class="formula-desc">${f.desc}</div>
+      <div class="formula-example">💡 ${f.example}</div>
+    </div>
+  `).join('');
+  observeScrollReveal();
+}
+
+// ============================================================
+// CALCULATOR
+// ============================================================
+function switchCalc(name, btn) {
+  document.querySelectorAll('.calc-form').forEach(f => f.classList.remove('active'));
+  document.querySelectorAll('.calc-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('calc-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcBreakeven() {
+  const price = parseFloat(document.getElementById('be-price').value);
+  const vc = parseFloat(document.getElementById('be-vc').value);
+  const fc = parseFloat(document.getElementById('be-fc').value);
+  if(isNaN(price)||isNaN(vc)||isNaN(fc)||price<=vc) { alert('تحقق من البيانات: سعر البيع يجب أن يكون أكبر من التكلفة المتغيرة'); return; }
+  const cm = price - vc;
+  const bepUnits = fc / cm;
+  const bepValue = bepUnits * price;
+  showCalcResult('res-breakeven', [
+    ['هامش المساهمة للوحدة', cm.toFixed(2) + ' جنيه'],
+    ['نقطة التعادل (وحدات)', Math.ceil(bepUnits).toLocaleString() + ' وحدة'],
+    ['نقطة التعادل (قيمة)', bepValue.toFixed(0).toLocaleString() + ' جنيه'],
+    ['التكاليف الثابتة المدخلة', fc.toLocaleString() + ' جنيه'],
+  ]);
+}
+
+function calcROI() {
+  const profit = parseFloat(document.getElementById('roi-profit').value);
+  const inv = parseFloat(document.getElementById('roi-inv').value);
+  if(isNaN(profit)||isNaN(inv)||inv<=0) { alert('تحقق من البيانات'); return; }
+  const roi = (profit/inv)*100;
+  showCalcResult('res-roi', [
+    ['معدل العائد على الاستثمار (ROI)', roi.toFixed(2) + '%'],
+    ['لكل 100 جنيه مستثمرة', (roi).toFixed(2) + ' جنيه ربح'],
+    ['صافي الربح', profit.toLocaleString() + ' جنيه'],
+    ['رأس المال المستثمر', inv.toLocaleString() + ' جنيه'],
+  ]);
+}
+
+function calcPayback() {
+  const inv = parseFloat(document.getElementById('pb-inv').value);
+  const cf = parseFloat(document.getElementById('pb-cf').value);
+  if(isNaN(inv)||isNaN(cf)||cf<=0) { alert('تحقق من البيانات'); return; }
+  const pb = inv/cf;
+  showCalcResult('res-payback', [
+    ['فترة الاسترداد', pb.toFixed(2) + ' سنة'],
+    ['تقريباً', Math.ceil(pb) + ' سنة كاملة'],
+    ['الاستثمار الأولي', inv.toLocaleString() + ' جنيه'],
+    ['التدفقات النقدية السنوية', cf.toLocaleString() + ' جنيه'],
+  ]);
+}
+
+function calcSafety() {
+  const actual = parseFloat(document.getElementById('sm-actual').value);
+  const bep = parseFloat(document.getElementById('sm-breakeven').value);
+  if(isNaN(actual)||isNaN(bep)) { alert('تحقق من البيانات'); return; }
+  const margin = actual - bep;
+  const pct = (margin/actual)*100;
+  showCalcResult('res-safety', [
+    ['هامش الأمان', margin.toLocaleString() + ' وحدة'],
+    ['نسبة هامش الأمان', pct.toFixed(1) + '%'],
+    ['التفسير', margin > 0 ? '✅ المشروع يحقق أرباحاً' : '❌ المشروع عند الخسارة أو ما دونها'],
+    ['المبيعات المتوقعة', actual.toLocaleString() + ' وحدة'],
+  ]);
+}
+
+function calcROE() {
+  const profit = parseFloat(document.getElementById('roe-profit').value);
+  const equity = parseFloat(document.getElementById('roe-equity').value);
+  if(isNaN(profit)||isNaN(equity)||equity<=0) { alert('تحقق من البيانات'); return; }
+  const roe = (profit/equity)*100;
+  showCalcResult('res-roe', [
+    ['معدل العائد على حقوق الملكية (ROE)', roe.toFixed(2) + '%'],
+    ['لكل 100 جنيه ملكية', roe.toFixed(2) + ' جنيه ربح'],
+    ['صافي الربح', profit.toLocaleString() + ' جنيه'],
+    ['حقوق الملكية', equity.toLocaleString() + ' جنيه'],
+  ]);
+}
+
+function showCalcResult(id, rows) {
+  const el = document.getElementById(id);
+  el.className = 'calc-result show';
+  el.innerHTML = rows.map(([k,v]) => `
+    <div class="result-row">
+      <span class="result-key">${k}</span>
+      <span class="result-value">${v}</span>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+function observeScrollReveal() {
+  const els = document.querySelectorAll('.scroll-reveal:not(.revealed)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+}
+
+// ============================================================
+// BACK TO TOP
+// ============================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderIdeas();
+  initQuiz();
+  renderTerms();
+  renderFinancial();
+  observeScrollReveal();
+});
+</script>
+</body>
+</html>
